@@ -10,10 +10,14 @@ Ausgabe immer in eine Datei, nur Zusammenfassung und Fehler lesen. Lange Läufe 
 
 ## Server (.NET), in `~/einsatzspur/Einsatzueberwachung.Server`
 
-Nur das Testprojekt bauen, die Solution enthält `LiveTracking` (net9.0-windows) und scheitert unter macOS.
+Der Server läuft ab 1.19 auf .NET 10. Das SDK 10 liegt auf dem Mac unter `~/.dotnet` (nicht im Standardpfad), deshalb vorab:
+```
+export PATH=$HOME/.dotnet:$PATH DOTNET_ROOT=$HOME/.dotnet
+```
+Nur das Testprojekt bauen, die Solution enthält `LiveTracking` (Windows) und scheitert unter macOS.
 ```
 dotnet test src/Einsatzueberwachung.Tests --verbosity quiet --nologo > /tmp/einsatzspur-server.log 2>&1; echo "Exit $?"
-grep -E "Failed|Passed!|Failed!|error" /tmp/einsatzspur-server.log | tail -30
+grep -E "Bestanden|Fehler!|\[FAIL\]|error" /tmp/einsatzspur-server.log | tail -30
 ```
 
 ## iOS, in `~/einsatzspur/Einsatzueberwachung-App/ios`
